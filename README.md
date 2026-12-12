@@ -73,3 +73,20 @@ El script genera un archivo `contacto_policia_oviedo.json` con la estructura:
 - GitLab: https://gitlab.com/BENDER_5000/paginas-amarillas-policia-local-oviedo
 - Espejo bidireccional, secretos y verificación: [docs/MIRROR.md](docs/MIRROR.md)
 - ZIP de cada versión en las releases de GitHub (`paginas-amarillas-policia-local-oviedo-vX.Y.Z.zip`): jar de Java, .exe de Windows, datos y docs en 4 idiomas.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`probar-todo.sh`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/paginas-amarillas-policia-local-oviedo.cmd` / `windows/paginas-amarillas-policia-local-oviedo.ps1`, o el proyecto .NET: `dotnet/dotnet.csproj` | `powershell -ExecutionPolicy Bypass -File windows\paginas-amarillas-policia-local-oviedo.ps1 --list` · `windows\paginas-amarillas-policia-local-oviedo.cmd` |
+| Android (APK) | `android/paginas-amarillas-policia-local-oviedo.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/paginas-amarillas-policia-local-oviedo.sh` | `bash termux/paginas-amarillas-policia-local-oviedo.sh --install` · `bash termux/paginas-amarillas-policia-local-oviedo.sh --list` · `bash termux/paginas-amarillas-policia-local-oviedo.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/paginas-amarillas-policia-local-oviedo · GitLab: https://gitlab.com/BENDER_5000/paginas-amarillas-policia-local-oviedo
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
